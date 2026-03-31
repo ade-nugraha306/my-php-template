@@ -5,7 +5,7 @@ services:
     build: .
     container_name: php_app
     volumes:
-      - .:/app
+      - .:/app:z
     depends_on:
       - db
 
@@ -15,8 +15,8 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - .:/app
-      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - .:/app:z
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:z
     depends_on:
       - app
 
@@ -28,10 +28,19 @@ services:
       MYSQL_USER: ${DB_USER}
       MYSQL_PASSWORD: ${DB_PASS}
       MYSQL_ROOT_PASSWORD: root
-    ports:
-      - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok
+    command: http ${NGROK_PORT}
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    ports:
+      - "4040:4040"
+    depends_on:
+      - nginx
 
 volumes:
   db_data:

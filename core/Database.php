@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/Env.php';
+Env::load(__DIR__ . '/../.env');
 
 class Database {
     private static $instance = null;
