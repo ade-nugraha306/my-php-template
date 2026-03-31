@@ -1,1 +1,1 @@
-# This is just an template
+# This is an template for every my php project
